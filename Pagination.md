@@ -11,7 +11,7 @@ You have two options to get around Pagination in InstagramKit -
 3. The paginated feed comes with a new paginationInfo object of it's own, pass the newest each time to `getPaginatedItemsForInfo:withSuccess:failure:` for subsequent pagination calls.
 
 
-### Option 2 (Easier and Recommended)
+### Option 2 (Recommended)
 
 1. Just use the same call - `getMediaForUser:count:maxId:withSuccess:failure:` passing the next maxID to the `maxId` parameter each time, obtained from `paginationInfo.nextMaxId` of the newest paginationInfo object.
 
