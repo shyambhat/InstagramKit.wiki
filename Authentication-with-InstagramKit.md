@@ -18,13 +18,13 @@ To do so, redirect the user to
 ```https://instagram.com/oauth/authorize/?client_id=[Client ID]&redirect_uri=[Redirect URI]&response_type=token``` 
 
 
-##### Scope
+#### Scope
 All apps have basic read access by default, but if you plan on asking for extended access such as liking, commenting, or managing friendships, you need to specify these scopes in your authorization request using the IKLoginScope enum. 
 
 _Note that in order to use these extended permissions, first you need to submit your app for review to Instagram._
 
 
-```
+```Objective-C
     IKLoginScope scope = IKLoginScopeRelationships | IKLoginScopeComments | IKLoginScopeLikes;
     NSDictionary *configuration = [InstagramEngine sharedEngineConfiguration];
     NSString *scopeString = [InstagramEngine stringForScope:scope];
@@ -35,6 +35,9 @@ _Note that in order to use these extended permissions, first you need to submit 
 
 Once the user grants your app permission, they will be redirected to a url in the form of something like ```http://localhost/#access_token=[access_token]``` and ```[access_token]``` will be split by a period like ```[userID].[rest of access token]```. 
 Once you have the Access Token and User ID saved, you can create a Instagram Engine object and start using the various methods available. 
+
+
+#### Usage
 
 Below is an example of how to retrieve the media from a user's feed:
 
@@ -50,4 +53,5 @@ engine.accessToken = token; //Token received from redirect url
     } failure:^(NSError *error) {
       //Handle error here
 
-    }];```
+    }];
+```
