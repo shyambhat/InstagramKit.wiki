@@ -23,6 +23,7 @@ All apps have basic read access by default, but if you plan on asking for extend
 
 _Note that in order to use these extended permissions, first you need to submit your app for review to Instagram._
 
+_For your app to POST or DELETE likes, comments or follows, you must apply to Instagram here : https://www.facebook.com/help/instagram/contact/185819881608116#_
 
 ```Objective-C
     IKLoginScope scope = IKLoginScopeRelationships | IKLoginScopeComments | IKLoginScopeLikes;
