@@ -36,23 +36,3 @@ _For your app to POST or DELETE likes, comments or follows, you must apply to In
 
 Once the user grants your app permission, they will be redirected to a url in the form of something like ```http://localhost/#access_token=[access_token]``` and ```[access_token]``` will be split by a period like ```[userID].[rest of access token]```. 
 Once you have the Access Token and User ID saved, you can create a Instagram Engine object and start using the various methods available. 
-
-
-#### Usage
-
-Below is an example of how to retrieve the media from a user's feed:
-
-```Objective-C
-//This is the object used to get data from the user's feed
-
-InstagramEngine *engine = [InstagramEngine sharedEngine];
-engine.accessToken = token; //Token received from redirect url
-
-[engine getMediaForUser:userID count:20 maxId:nil  withSuccess:^(NSArray *media, InstagramPaginationInfo *paginationInfo) {
- 	//media is now array of InstagramMedia objects that can be used       
-
-    } failure:^(NSError *error) {
-      //Handle error here
-
-    }];
-```
