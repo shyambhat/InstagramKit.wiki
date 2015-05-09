@@ -2,13 +2,10 @@
 
 Head over to ```http://instagram.com/developer/clients/manage/``` to register your app with Instagram and set the right credentials for ```InstagramKitAppClientId``` and ```InstagramKitAppRedirectURL``` in InstagramKit.plist. 
 
-```InstagramKitAppClientId``` is the Client ID you received from the Instagram Developer Dashboard.
-
-```InstagramKitAppRedirectURL``` can be any URL of your choice. 
-You can use http://localhost as well if you don't need to access a backend of any sort. 
+```InstagramKitAppClientId``` is your App's Client Id and ```InstagramKitAppRedirectURL```, the redirect URI which are obtained on registering your App on Instagram's Developer Dashboard.
+The redirect URI specifies where Instagram should redirect users after they have chosen whether or not to authenticate your application. 
 
 Alternatively, you can have the same keys configured in your app-wide Info.plist settings file.
-
 
 #### Authentication
 
