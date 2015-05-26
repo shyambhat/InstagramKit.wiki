@@ -21,10 +21,13 @@ _Note that in order to use these extended permissions, first you need to submit 
 _For your app to POST or DELETE likes, comments or follows, you must apply to Instagram here : https://www.facebook.com/help/instagram/contact/185819881608116#_
 
 ```Objective-C
-    IKLoginScope scope = IKLoginScopeRelationships | IKLoginScopeComments | IKLoginScopeLikes; // depending on permissions your App has been granted from Instagram
+// Set scope depending on permissions your App has been granted from Instagram
+// IKLoginScopeBasic is included by default.
 
-    NSURL *authURL = [[InstagramEngine sharedEngine] authorizarionURLForScope:scope];
-    [mWebView loadRequest:[NSURLRequest requestWithURL:authURL]];
+IKLoginScope scope = IKLoginScopeRelationships | IKLoginScopeComments | IKLoginScopeLikes; 
+
+NSURL *authURL = [[InstagramEngine sharedEngine] authorizarionURLForScope:scope];
+[mWebView loadRequest:[NSURLRequest requestWithURL:authURL]];
 ```
 
 Once the user grants your app permission, they will be redirected to a url in the form of something like ```http://localhost/#access_token=[access_token]``` and ```[access_token]``` will be split by a period like ```[userID].[rest of access token]```. 
