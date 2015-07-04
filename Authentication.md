@@ -1,8 +1,8 @@
 #### Configuration
 
-Head over to ```http://instagram.com/developer/clients/manage/``` to register your app with Instagram and set the right credentials for ```InstagramKitAppClientId``` and ```InstagramKitAppRedirectURL``` in your App's Info.plist file. 
+Head over to ```http://instagram.com/developer/clients/manage/``` to register your app with Instagram and set the right credentials for ```InstagramAppClientId``` and ```InstagramAppRedirectURL``` in your App's Info.plist file. 
 
-```InstagramKitAppClientId``` is your App's Client Id and ```InstagramKitAppRedirectURL```, the redirect URI which is obtained on registering your App on Instagram's Developer Dashboard.
+```InstagramAppClientId``` is your App's Client Id and ```InstagramAppRedirectURL```, the redirect URI which is obtained on registering your App on Instagram's Developer Dashboard.
 The redirect URI specifies where Instagram should redirect users after they have chosen whether or not to authenticate your application. 
 
 #### Authentication
