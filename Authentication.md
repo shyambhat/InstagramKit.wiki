@@ -31,4 +31,4 @@ NSURL *authURL = [[InstagramEngine sharedEngine] authorizarionURLForScope:scope]
 ```
 
 Once the user grants your app permission, they will be redirected to a url in the form of something like ```http://localhost/#access_token=[access_token]``` and ```[access_token]``` will be split by a period like ```[userID].[rest of access token]```. 
-Once you have the Access Token and User ID saved, you can create a Instagram Engine object and start using the various methods available. 
+Separate the token, set this as Instagram Engine's accessToken and that's basically it. You can now start making authenticated calls.
