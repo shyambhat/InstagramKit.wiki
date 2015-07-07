@@ -31,4 +31,22 @@ NSURL *authURL = [[InstagramEngine sharedEngine] authorizarionURLForScope:scope]
 ```
 
 Once the user grants your app permission, they will be redirected to a url in the form of something like ```http://localhost/#access_token=[access_token]``` and ```[access_token]``` will be split by a period like ```[userID].[rest of access token]```. 
-Separate the token, set this as Instagram Engine's accessToken and that's basically it. You can now start making authenticated calls.
+InstagramKit includes a helper method to validate this token.
+
+```Objective-C
+
+- (BOOL)webView:(UIWebView *)webView shouldStartLoadWithRequest:(NSURLRequest *)request navigationType:(UIWebViewNavigationType)navigationType
+{
+    NSError *error;
+    if ([[InstagramEngine sharedEngine] receivedValidAccessTokenWithURL:request.URL error:&error])
+    {
+        if (!error) {
+            //success!
+            [self dismissViewControllerAnimated:YES
+                                 completion:nil];
+        }
+    }
+    return YES;
+}
+
+```
